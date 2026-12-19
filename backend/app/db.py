@@ -165,7 +165,7 @@ def upsert_app(name, **fields):
     x(
         f"INSERT INTO apps(name, {cols_sql}) VALUES(?, {placeholders}) "
         f"ON CONFLICT(name) DO UPDATE SET {sets}",
-        [name] + values + [fields.get(c) for c in cols],
+        [name] + values + list(fields.values()),
     )
 
 
