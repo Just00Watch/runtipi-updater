@@ -131,11 +131,22 @@ def test_telegram():
 
 @router.post("/test-repo", dependencies=[Depends(auth.require_auth)])
 def test_repo():
+    # 1) Oxuma icazesi: klon/pull
     try:
         repo = git_ops.ensure_repo()
-        return {"ok": True, "commit": repo.head.commit.hexsha[:8]}
+        commit = repo.head.commit.hexsha[:8]
     except Exception as e:
         raise HTTPException(502, str(e))
+    # 2) Push icazesi: git push --dry-run (hech bir shey gondermir)
+    try:
+        git_ops.verify_push_access(repo)
+    except Exception as e:
+        raise HTTPException(
+            502,
+            "Repo oxunur, amma push icazesi yoxdur. Tokenin Contents: Read and write "
+            "icazesine malik oldugunu yoxlayin.",
+        )
+    return {"ok": True, "commit": commit, "push": True}
 
 
 # ---------- Status ----------

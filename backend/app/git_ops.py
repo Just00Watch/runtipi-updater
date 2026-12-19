@@ -5,7 +5,6 @@ from git import Repo, Actor
 from . import logger
 from .config import REPO_DIR, DATA_DIR
 from .db import get_settings
-from .crypto import decrypt
 
 
 def _repo_url():
@@ -15,6 +14,7 @@ def _repo_url():
         raise RuntimeError("Repo URL konfiqurasiya edilmeyib (Ayarlar sehifesi)")
     if not url.endswith(".git"):
         url = url.rstrip("/") + ".git"
+    # get_settings() secretleri onsuz da deshifre edib qaytarir
     token = s.get("github_token") or ""
     logger.add_secret(token)
     if token and "github.com" in url and "@" not in url:
@@ -66,6 +66,14 @@ def push(repo):
     repo.git.remote("set-url", "origin", _repo_url())
     repo.git.push("origin", branch)
     logger.info(f"Push tamamlandi ({branch})")
+
+
+def verify_push_access(repo):
+    """Push icazesini yoxlayir (dry-run: hech bir shey gondermir)."""
+    branch = _branch()
+    repo.git.remote("set-url", "origin", _repo_url())
+    repo.git.push("--dry-run", "origin", f"refs/heads/{branch}:refs/heads/{branch}")
+    return True
 
 
 def discard_local(repo):

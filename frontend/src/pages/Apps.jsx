@@ -130,7 +130,15 @@ export default function Apps() {
                     <Badge variant={STATUS_VARIANT[a.status] || "outline"}>
                       {STATUS_LABEL[a.status] || a.status}
                     </Badge>
-                    {!a.tracked && <Badge variant="outline" className="ml-1">izlənmir</Badge>}
+                    {!a.tracked && (
+                      <Badge
+                        variant="outline"
+                        className="ml-1 cursor-help"
+                        title="İzlənmir: bu tətbiq üçün yeni versiyalar yoxlanılır, lakin yeniləmə avtomatik tətbiq olunmur və heç bir dəyişiklik push olunmur."
+                      >
+                        izlənmir
+                      </Badge>
+                    )}
                   </TD>
                   <TD className="text-xs text-muted-foreground">{a.pinned_version || "-"}</TD>
                   <TD className="text-right">
@@ -157,9 +165,10 @@ export default function Apps() {
                         size="sm"
                         variant="ghost"
                         disabled={busy === a.name}
+                        title={a.tracked ? "Bu tətbiqi izləməni dayandır (nəzərə alma)" : "İzləməni yenidən aktivləşdir"}
                         onClick={() => toggleIgnore(a)}
                       >
-                        {a.tracked ? "Ignore et" : "İzlə"}
+                        {a.tracked ? "Ignore et" : "Nəzərə alma"}
                       </Button>
                     </div>
                   </TD>

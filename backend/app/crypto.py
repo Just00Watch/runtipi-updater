@@ -43,5 +43,12 @@ def decrypt(value: str) -> str:
     try:
         return _get_fernet().decrypt(value.encode()).decode()
     except (InvalidToken, ValueError):
-        # Acar deyishib - deshifre etmek mumkun deyil
+        # Acar deyishib / deyer poskendir - deshifre etmek mumkun deyil.
+        # Deyer hech vaxt loglanmir.
+        import logging
+
+        logging.getLogger("tsu").error(
+            "Secret deshifre edilmedi: SECRET_KEY deyishib veya shifreli deyer xarabdadir. "
+            "Secretleri yeniden yazin (Ayarlar sehifesi)."
+        )
         return ""
