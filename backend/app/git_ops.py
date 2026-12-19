@@ -15,7 +15,7 @@ def _repo_url():
         raise RuntimeError("Repo URL konfiqurasiya edilmeyib (Ayarlar sehifesi)")
     if not url.endswith(".git"):
         url = url.rstrip("/") + ".git"
-    token = decrypt(s.get("github_token") or "")
+    token = s.get("github_token") or ""
     logger.add_secret(token)
     if token and "github.com" in url and "@" not in url:
         url = url.replace("https://", f"https://x-access-token:{token}@", 1)
