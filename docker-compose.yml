@@ -1,0 +1,16 @@
+services:
+  tipi-store-updater:
+    build: .
+    container_name: tipi-store-updater
+    ports:
+      - "8080:8080"
+    environment:
+      # Qiymetlendirme acari (sifreleme ucun, mecburidir): openssl rand -hex 32
+      SECRET_KEY: ${SECRET_KEY:?SECRET_KEY set edilmelidir}
+      # Admin girish sifresi (meburidir, 'admin' defoltunu ishletmeyin)
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?ADMIN_PASSWORD set edilmelidir}
+      TZ: Asia/Baku
+    volumes:
+      - ./data:/data
+    restart: unless-stopped
+    mem_limit: 250m
